@@ -1,0 +1,7 @@
+set_node_count
+restart_one
+advance_ring
+restart_one
+halt_ring
+probe_again
+ring_complete

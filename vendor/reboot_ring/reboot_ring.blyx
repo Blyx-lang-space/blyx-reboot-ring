@@ -1,0 +1,70 @@
+// Admit nodes to a rolling reboot one at a time and wait for each health check before the next node.
+use std::cli;
+
+pub fn reboot_ring_start() -> vector { [0, 0, 0] }
+
+pub fn reboot_ring_step(snapshot: vector, event: str, value: f64) -> vector {
+    if len(snapshot) != 3 { return []; }
+    let phase = at(snapshot, 0);
+    let saved = at(snapshot, 1);
+    let previous = at(snapshot, 2);
+    if !(phase >= 0.0 && phase < 5.0 && phase % 1.0 == 0.0 && previous >= 0.0 && previous < 7.0 && previous % 1.0 == 0.0 && saved >= 0.0 && saved <= 9007199254740991.0 && saved % 1.0 == 0.0) { return []; }
+    if !(value >= 0.0 && value <= 1000000000.0 && value % 1.0 == 0.0) { return [phase, saved, 0]; }
+    // idle
+    if phase == 0.0 {
+        if event == "plan" && value>0.0 {
+            return [1, value, 1]; // set_node_count
+        }
+    }
+    // ready
+    if phase == 1.0 {
+        if event == "reboot" && saved>0.0 {
+            return [2, saved, 2]; // restart_one
+        }
+    }
+    // waiting
+    if phase == 2.0 {
+        if event == "healthy" && saved>1.0 {
+            return [1, saved-1.0, 3]; // advance_ring
+        }
+        if event == "healthy" && saved==1.0 {
+            return [3, 0.0, 4]; // ring_complete
+        }
+        if event == "unhealthy" {
+            return [4, saved, 5]; // halt_ring
+        }
+    }
+    // paused
+    if phase == 4.0 {
+        if event == "retry" {
+            return [2, saved, 6]; // probe_again
+        }
+    }
+    [phase, saved, 0]
+}
+
+pub fn reboot_ring_command(snapshot: vector) -> str {
+    if len(snapshot) != 3 { return "invalid"; }
+    let action = at(snapshot, 2);
+    if action == 0.0 { return "reject"; }
+    if action == 1.0 { return "set_node_count"; }
+    if action == 2.0 { return "restart_one"; }
+    if action == 3.0 { return "advance_ring"; }
+    if action == 4.0 { return "ring_complete"; }
+    if action == 5.0 { return "halt_ring"; }
+    if action == 6.0 { return "probe_again"; }
+    "invalid"
+}
+
+// Stop at the first rejected event. No host effects run during replay.
+pub fn reboot_ring_replay(events: arglist, values: vector) -> vector {
+    if args_len(events) != len(values) { return []; }
+    let mut state = reboot_ring_start();
+    let mut i = 0;
+    while i < len(values) {
+        state = reboot_ring_step(state, args_at(events, i), at(values, i));
+        if at(state, 2) == 0.0 { return []; }
+        i += 1;
+    }
+    state
+}

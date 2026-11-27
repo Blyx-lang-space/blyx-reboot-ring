@@ -1,0 +1,28 @@
+{
+  "name": "blyx-reboot-ring",
+  "displayName": "Reboot Ring for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Admit nodes to a rolling reboot one at a time and wait for each health check before the next node.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/reboot_ring.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-reboot-ring.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}

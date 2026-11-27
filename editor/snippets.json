@@ -1,0 +1,27 @@
+{
+  "reboot_ring_start": {
+    "prefix": "reboot_ring_start",
+    "body": "reboot_ring_start()",
+    "description": "Reboot Ring \u00b7 Admit nodes to a rolling reboot one at a time and wait for each health check before the next node."
+  },
+  "reboot_ring_step": {
+    "prefix": "reboot_ring_step",
+    "body": "reboot_ring_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Reboot Ring \u00b7 Admit nodes to a rolling reboot one at a time and wait for each health check before the next node."
+  },
+  "reboot_ring_command": {
+    "prefix": "reboot_ring_command",
+    "body": "reboot_ring_command(${1:snapshot})",
+    "description": "Reboot Ring \u00b7 Admit nodes to a rolling reboot one at a time and wait for each health check before the next node."
+  },
+  "reboot_ring_replay": {
+    "prefix": "reboot_ring_replay",
+    "body": "reboot_ring_replay(${1:events}, ${2:values})",
+    "description": "Reboot Ring \u00b7 Admit nodes to a rolling reboot one at a time and wait for each health check before the next node."
+  },
+  "Import reboot_ring": {
+    "prefix": "use_reboot_ring",
+    "body": "use vendor::reboot_ring::reboot_ring;",
+    "description": "Import the installed Reboot Ring module"
+  }
+}
