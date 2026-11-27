@@ -1,10 +1,12 @@
 # Reboot Ring
 
-![Package logo](vendor/reboot_ring/assets/logo.png)
+![Greater flamingo](vendor/reboot_ring/assets/logo.png)
 
 Admit nodes to a rolling reboot one at a time and wait for each health check before the next node.
 
-Reliability and delivery · framework · 0.1.1
+Reliability and delivery · framework · 0.1.2
+
+Framework bird: Greater flamingo.
 
 ## Drive the workflow
 
@@ -38,10 +40,10 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo reboot_ring@0.1.1
+nest demo reboot_ring@0.1.2
 blyxc native-run reboot_ring-demo/main.blyx
 ```
 
-Install with `nest add reboot_ring@0.1.1` and import `vendor::reboot_ring::reboot_ring`.
+Install with `nest add reboot_ring@0.1.2` and import `vendor::reboot_ring::reboot_ring`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)

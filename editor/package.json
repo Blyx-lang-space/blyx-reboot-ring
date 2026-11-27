@@ -2,7 +2,7 @@
   "name": "blyx-reboot-ring",
   "displayName": "Reboot Ring for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Admit nodes to a rolling reboot one at a time and wait for each health check before the next node.",
   "license": "MIT",
   "engines": {
