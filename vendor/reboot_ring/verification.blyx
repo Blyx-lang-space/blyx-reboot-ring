@@ -1,0 +1,68 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use reboot_ring;
+
+pub fn reboot_ring_verify_install() -> i64 {
+    let mut state = reboot_ring_start();
+    state = reboot_ring_step(state, "plan", 2.0);
+    if (reboot_ring_command(state)) != "set_node_count" { return 1; }
+    state = reboot_ring_step(state, "reboot", 0.0);
+    if (reboot_ring_command(state)) != "restart_one" { return 2; }
+    state = reboot_ring_step(state, "healthy", 0.0);
+    if (reboot_ring_command(state)) != "advance_ring" { return 3; }
+    state = reboot_ring_step(state, "reboot", 0.0);
+    if (reboot_ring_command(state)) != "restart_one" { return 4; }
+    state = reboot_ring_step(state, "unhealthy", 0.0);
+    if (reboot_ring_command(state)) != "halt_ring" { return 5; }
+    state = reboot_ring_step(state, "retry", 0.0);
+    if (reboot_ring_command(state)) != "probe_again" { return 6; }
+    state = reboot_ring_step(state, "healthy", 0.0);
+    if (reboot_ring_command(state)) != "ring_complete" { return 7; }
+    if (len(reboot_ring_step([], "bad", 0.0))) != 0 { return 8; }
+    if (reboot_ring_command(reboot_ring_step(reboot_ring_start(), "unrecognized", 0.0))) != "reject" { return 9; }
+    if (len(reboot_ring_replay(args_new(), [1]))) != 0 { return 10; }
+    let mut events = args_new();
+    events = args_push(events, "plan");
+    events = args_push(events, "reboot");
+    events = args_push(events, "healthy");
+    events = args_push(events, "reboot");
+    events = args_push(events, "unhealthy");
+    events = args_push(events, "retry");
+    events = args_push(events, "healthy");
+    if (reboot_ring_command(reboot_ring_replay(events, [2, 0, 0, 0, 0, 0, 0]))) != "ring_complete" { return 11; }
+    let branch_0 = reboot_ring_step([0, 0, 0], "plan", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && reboot_ring_command(branch_0) == "set_node_count") != true { return 12; }
+    let branch_1 = reboot_ring_step([1, 1, 0], "reboot", 0.0);
+    if (at(branch_1, 0) == 2.0 && at(branch_1, 1) == 1.0 && reboot_ring_command(branch_1) == "restart_one") != true { return 13; }
+    let branch_2 = reboot_ring_step([2, 2, 0], "healthy", 0.0);
+    if (at(branch_2, 0) == 1.0 && at(branch_2, 1) == 1.0 && reboot_ring_command(branch_2) == "advance_ring") != true { return 14; }
+    let branch_3 = reboot_ring_step([2, 1, 0], "healthy", 0.0);
+    if (at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && reboot_ring_command(branch_3) == "ring_complete") != true { return 15; }
+    let branch_4 = reboot_ring_step([2, 0, 0], "unhealthy", 0.0);
+    if (at(branch_4, 0) == 4.0 && at(branch_4, 1) == 0.0 && reboot_ring_command(branch_4) == "halt_ring") != true { return 16; }
+    let branch_5 = reboot_ring_step([4, 0, 0], "retry", 0.0);
+    if (at(branch_5, 0) == 2.0 && at(branch_5, 1) == 0.0 && reboot_ring_command(branch_5) == "probe_again") != true { return 17; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn reboot_ring_check_name(code: i64) -> str {
+    if code == 1 { return "plan 2.0: set_node_count"; }
+    if code == 2 { return "reboot 0.0: restart_one"; }
+    if code == 3 { return "healthy 0.0: advance_ring"; }
+    if code == 4 { return "reboot 0.0: restart_one"; }
+    if code == 5 { return "unhealthy 0.0: halt_ring"; }
+    if code == 6 { return "retry 0.0: probe_again"; }
+    if code == 7 { return "healthy 0.0: ring_complete"; }
+    if code == 8 { return "len(reboot_ring_step([], \"bad\", 0.0))"; }
+    if code == 9 { return "reboot_ring_command(reboot_ring_step(reboot_ring_start(), \"unrecognized\", 0.0))"; }
+    if code == 10 { return "len(reboot_ring_replay(args_new(), [1]))"; }
+    if code == 11 { return "reboot_ring_command(reboot_ring_replay(events, [2, 0, 0, 0, 0, 0, 0]))"; }
+    if code == 12 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && reboot_ring_command(branch_0) == \"set_node_count\""; }
+    if code == 13 { return "at(branch_1, 0) == 2.0 && at(branch_1, 1) == 1.0 && reboot_ring_command(branch_1) == \"restart_one\""; }
+    if code == 14 { return "at(branch_2, 0) == 1.0 && at(branch_2, 1) == 1.0 && reboot_ring_command(branch_2) == \"advance_ring\""; }
+    if code == 15 { return "at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && reboot_ring_command(branch_3) == \"ring_complete\""; }
+    if code == 16 { return "at(branch_4, 0) == 4.0 && at(branch_4, 1) == 0.0 && reboot_ring_command(branch_4) == \"halt_ring\""; }
+    if code == 17 { return "at(branch_5, 0) == 2.0 && at(branch_5, 1) == 0.0 && reboot_ring_command(branch_5) == \"probe_again\""; }
+    ""
+}
